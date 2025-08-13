@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DIACs - Futuristic Presentation</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="interactive-diac.css">
+
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Exo+2:wght@300;400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Loading Screen -->
+    <div class="loading-screen" id="loadingScreen">
+        <div class="loader"></div>
+    </div>
+    
+    <!-- Particle Background -->
+    <canvas id="particles-canvas"></canvas>
+    
+    <!-- Navigation -->
+    <nav class="nav" id="navbar">
+        <div class="nav-content">
+            <div class="logo">DIAC TECH</div>
+            <div class="nav-links">
+                <a href="#home">Home</a>
+                <a href="#about">About</a>
+                <a href="#working">Working</a>
+                <a href="#applications">Applications</a>
+                <a href="#testing">Testing</a>
+                <a href="#future">Future</a>
+            </div>
+        </div>
+    </nav>
+    
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="floating-element"></div>
+        <div class="floating-element"></div>
+        <div class="floating-element"></div>
+        
+        <div class="hero-content">
+            <h1>DIACs</h1>
+            <h2>DIODE FOR ALTERNATING CURRENT</h2>
+            <div class="course-info">
+                <p><strong>COURSE:</strong> PULSE AND SWITCHING (ELECT 302)</p>
+                <p><strong>DEPARTMENT:</strong> COMPUTER SCIENCE</p>
+                <p><strong>LECTURER:</strong> DR RUTH C. AMANZE</p>
+            </div>
+            <a href="#about" class="cta-button">Explore DIACs</a>
+        </div>
+    </section>
+
+    <!-- Group Members Section -->
+    <section class="section fade-in" id="group">
+        <h2>GROUP 7 (4A) MEMBERS</h2>
+        <div class="members-grid">
+            <div class="member-card">
+                <div class="member-name">ALAO BREAKTHROUGH</div>
+                <div class="member-id">22/2987</div>
+            </div>
+            <div class="member-card">
+                <div class="member-name">ENETOURUFA DANIEL</div>
+                <div class="member-id">22/2590</div>
+            </div>
+            <div class="member-card">
+                <div class="member-name">TASLIM KAYINSOLA ADEOLA</div>
+                <div class="member-id">22/1963</div>
+            </div>
+            <div class="member-card">
+                <div class="member-name">ASUZU COLLINS ONYEDIKACHI</div>
+                <div class="member-id">22/2829</div>
+            </div>
+            <div class="member-card">
+                <div class="member-name">ADEBOLA ADEDEJI</div>
+                <div class="member-id">22/0596</div>
+            </div>
+            <div class="member-card">
+                <div class="member-name">AFOLAYAN AYOMIDE</div>
+                <div class="member-id">22/2993</div>
+            </div>
+            <div class="member-card">
+                <div class="member-name">EDISON VICTOR</div>
+                <div class="member-id">22/0891</div>
+            </div>
+            <div class="member-card">
+                <div class="member-name">ADENIYI OLOLADE</div>
+                <div class="member-id">22/2395</div>
+            </div>
+            <div class="member-card">
+                <div class="member-name">OMINU DANIEL</div>
+                <div class="member-id">22/1888</div>
+            </div>
+            <div class="member-card">
+                <div class="member-name">ENOMHONSE EBENEZER OSAMUYI</div>
+                <div class="member-id">22/1377</div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- About DIAC Section -->
+    <section class="section fade-in" id="about">
+        <h2>What is DIAC?</h2>
+        <div class="content-grid">
+            <div class="content-card">
+                <p>A DIAC (Diode for Alternating Current) is a <strong>two-terminal, bidirectional semiconductor device</strong>. Its primary function is to act as a trigger or switching device for other components, most notably the TRIAC (Triode for Alternating Current).</p>
+                <p>Unlike a standard diode, which conducts current in only one direction, a DIAC is designed to <strong>conduct current in both directions</strong> once a specific breakdown voltage is reached. It essentially remains in an open-circuit state until this voltage threshold is met.</p>
+            </div>
+            <div class="symbols-section">
+               <img src="img/Picture1.jpg" alt="DIAC Symbol" class="diac-symbol">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Working Principle Section -->
+    <section class="section fade-in" id="working">
+        <div style="max-width: 1000px; width: 100%;">
+            <h2 class="card-title" style="text-align: center; margin-bottom: 2rem;">Interactive DIAC Demo</h2>
+            
+            <div class="diac-interactive-demo">
+                <h3>Voltage Control Simulation</h3>
+                <input type="range" class="diac-slider" id="diacSlider" min="0" max="50" value="0">
+                <div class="diac-voltage" id="diacVoltage">0V</div>
+                <div id="diacState" style="margin-top: 1rem; font-size: 1.2rem; color:red;">
+                    State: BLOCKING
+                </div>
+            </div>
+            
+            
+
+        <h2>How Does DIAC Work?</h2>
+        <div class="working-states">
+            <div class="state-card">
+                <div class="state-icon">🔒</div>
+                <h3>Blocking State</h3>
+                <p>When voltage is less than breakdown voltage (V_BO), the device is in high-resistance, non-conducting state. Only small leakage current passes through.</p>
+            </div>
+            <div class="state-card">
+                <div class="state-icon">⚡</div>
+                <h3>Breakdown (Triggering)</h3>
+                <p>As voltage reaches breakdown voltage (+V_BO or -V_BO), the DIAC begins to conduct. Resistance drops sharply, voltage decreases as current flows freely.</p>
+            </div>
+            <div class="state-card">
+                <div class="state-icon">🔓</div>
+                <h3>Conduction State</h3>
+                <p>Once triggered, DIAC remains in low resistance, conducting state until current drops below holding current (I_H). Then reverts to non-conducting state.</p>
+            </div>
+        </div>
+        
+        <div class="characteristics-section">
+            <h3>Key Characteristics</h3>
+            <div class="characteristics-grid">
+                <div class="char-card">
+                    <h4>Bidirectional Conduction</h4>
+                    <p>Can conduct in both directions, making it suitable for AC applications</p>
+                </div>
+                <div class="char-card">
+                    <h4>Breakover Voltage (VBO)</h4>
+                    <p>Remains non-conductive until breakover voltage is reached (typically 30-40V)</p>
+                </div>
+                <div class="char-card">
+                    <h4>No Gate Terminal</h4>
+                    <p>Has only two terminals and no gate; purely voltage-triggered</p>
+                </div>
+                <div class="char-card">
+                    <h4>Low Holding Current</h4>
+                    <p>Continues to conduct until current drops below holding current (few milliamps)</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Comparison Section -->
+    <section class="section fade-in" id="comparison">
+        <h2>DIAC vs Other Devices</h2>
+        <div class="comparison-grid">
+            <div class="comparison-card">
+                <h3>DIAC vs TRIAC</h3>
+                <div class="vs-content">
+                    <div class="device-info">
+                        <strong>DIAC:</strong> Bidirectional trigger (no gate), used to fire TRIACs
+                    </div>
+                    <div class="device-info">
+                        <strong>TRIAC:</strong> Bidirectional switch (has gate), used for AC power control
+                    </div>
+                </div>
+            </div>
+            <div class="comparison-card">
+                <h3>DIAC vs SCR</h3>
+                <div class="vs-content">
+                    <div class="device-info">
+                        <strong>DIAC:</strong> No gate, bidirectional, triggers at breakover voltage
+                    </div>
+                    <div class="device-info">
+                        <strong>SCR:</strong> Gate-controlled, unidirectional, used for DC/half-wave AC
+                    </div>
+                </div>
+            </div>
+            <div class="comparison-card">
+                <h3>DIAC vs Diode</h3>
+                <div class="vs-content">
+                    <div class="device-info">
+                        <strong>DIAC:</strong> Conducts in both directions after breakover
+                    </div>
+                    <div class="device-info">
+                        <strong>Diode:</strong> Conducts only in one direction (forward bias)
+                    </div>
+                </div>
+            </div>
+            <div class="comparison-card">
+                <h3>DIAC vs Zener Diode</h3>
+                <div class="vs-content">
+                    <div class="device-info">
+                        <strong>DIAC:</strong> Symmetrical breakdown, used for triggering
+                    </div>
+                    <div class="device-info">
+                        <strong>Zener:</strong> Regulates voltage in reverse breakdown
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Applications Section -->
+    <section class="section fade-in" id="applications">
+        <h2>Applications of DIAC</h2>
+        <div class="applications-grid">
+            <div class="app-card">
+                <div class="app-icon">💡</div>
+                <h3>Light Dimmers</h3>
+                <p>Helps adjust brightness by controlling the right amount of power to the light bulb</p>
+            </div>
+            <div class="app-card">
+                <div class="app-icon">🌀</div>
+                <h3>Fan Speed Control</h3>
+                <p>Used in ceiling or table fans to smoothly control motor speed</p>
+            </div>
+            <div class="app-card">
+                <div class="app-icon">🔥</div>
+                <h3>Heater Control</h3>
+                <p>Controls temperature by regulating electricity flow in electric heaters</p>
+            </div>
+            <div class="app-card">
+                <div class="app-icon">⚙️</div>
+                <h3>Motor Speed Control</h3>
+                <p>Used in drills, mixers to control motor running speed</p>
+            </div>
+            <div class="app-card">
+                <div class="app-icon">🛡️</div>
+                <h3>Device Protection</h3>
+                <p>Acts as safety switch, turning on only when voltage is high enough</p>
+            </div>
+        </div>
+
+        <div class="advantages-limitations">
+            <div class="adv-lim-card">
+                <h3>Advantages</h3>
+                <ul>
+                    <li>Comprehensive data collection providing complete picture</li>
+                    <li>Unbiased analysis identifying unexpected patterns</li>
+                    <li>Improved decision-making through data integration</li>
+                    <li>Robust security with encryption and access controls</li>
+                </ul>
+            </div>
+            <div class="adv-lim-card">
+                <h3>Limitations</h3>
+                <ul>
+                    <li>Complexity requiring specialized expertise and tools</li>
+                    <li>Data quality issues crucial for accurate analysis</li>
+                    <li>Potential biases overlooking certain data points</li>
+                    <li>Long-term access depending on management practices</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Testing Section -->
+    <section class="section fade-in" id="testing">
+        <h2>Testing and Fault Diagnostics</h2>
+        <div class="testing-methods">
+            <div class="method-card">
+                <h3>Method A: Digital Multimeter in Diode Mode</h3>
+                <ol>
+                    <li>Set multimeter to diode test mode</li>
+                    <li>Connect positive lead to one terminal, negative to other</li>
+                    <li>No conduction = OK (DIACs block current at low voltages)</li>
+                    <li>Reverse leads: Still no conduction = still OK</li>
+                    <li>Any conduction either way = faulty DIAC</li>
+                </ol>
+                <p><strong>Note:</strong> If you see voltage drop like 0.6V (like with diode), it's faulty</p>
+            </div>
+            <div class="method-card">
+                <h3>Method B: Breakover Test with Simple Circuit</h3>
+                <ol>
+                    <li>Build circuit: Connect DIAC in series with resistor and AC source</li>
+                    <li>Gradually increase voltage</li>
+                    <li>Use oscilloscope/voltmeter to watch for sudden conduction at breakover voltage (~30V)</li>
+                    <li>If no snap = DIAC failed open</li>
+                    <li>If conducts instantly = DIAC shorted</li>
+                </ol>
+            </div>
+        </div>
+
+        <div class="fault-diagnosis">
+            <h3>Common DIAC Faults & Diagnosis</h3>
+            <div class="fault-table">
+                <div class="fault-row">
+                    <div class="fault-type">Open Circuit</div>
+                    <div class="fault-behavior">DIAC never conducts - TRIAC never turns on</div>
+                    <div class="fault-diagnosis">Multimeter shows open both ways</div>
+                </div>
+                <div class="fault-row">
+                    <div class="fault-type">Short Circuit</div>
+                    <div class="fault-behavior">Always conducts - TRIAC always on</div>
+                    <div class="fault-diagnosis">Multimeter shows conduction both ways</div>
+                </div>
+                <div class="fault-row">
+                    <div class="fault-type">Leaky DIAC</div>
+                    <div class="fault-behavior">Conducts below breakover voltage</div>
+                    <div class="fault-diagnosis">Trigger occurs early - unstable operation</div>
+                </div>
+                <div class="fault-row">
+                    <div class="fault-type">Mechanical Damage</div>
+                    <div class="fault-behavior">Cracked body or burnt marks</div>
+                    <div class="fault-diagnosis">Visually inspect for overheating signs</div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Future Section -->
+    <section class="section fade-in" id="future">
+        <h2>Modern Alternatives & Future</h2>
+        <div class="future-content">
+            <div class="alternative-card">
+                <h3>Microcontrollers</h3>
+                <p>Arduino or STM32 can detect zero-crossings and time TRIAC firing angles down to microsecond—enabling responsive, programmable dimming and automation.</p>
+            </div>
+            <div class="alternative-card">
+                <h3>Solid-State Relays</h3>
+                <p>Electronic switches with no moving parts. They turn power on/off quietly and last long because nothing inside wears out.</p>
+            </div>
+        </div>
+
+        <div class="future-outlook">
+            <h3>The Future of DIACs</h3>
+            <p>Still found in low-cost consumer electronics where simplicity and cost outweigh precision. Examples include ceiling fan regulators, drills, grinders, heated blankets/pads.</p>
+            <p>Modern systems demand adaptive control, programmability, and safety isolation, none of which DIACs offer.</p>
+        </div>
+    </section>
+
+    <!-- References Section -->
+    <section class="section fade-in" id="references">
+        <h2>References</h2>
+        <div class="references-list">
+            <div class="reference-item">
+                <p>1. K. Wong, "AC Phase Control Using Microcontrollers," Embedded Systems Journal, 2021.</p>
+            </div>
+            <div class="reference-item">
+                <p>2. M. H. Rashid, Power Electronics: Circuits, Devices & Applications, 4th ed., Pearson, 2014.</p>
+            </div>
+            <div class="reference-item">
+                <p>3. B. L. Theraja and A. K. Theraja, A Textbook of Electrical Technology, vol. 2, S. Chand, 2005.</p>
+            </div>
+            <div class="reference-item">
+                <p>4. R. Boylestad and L. Nashelsky, Electronic Devices and Circuit Theory, 11th ed., Pearson, 2012.</p>
+            </div>
+            <div class="reference-item">
+                <p>5. N. Mohan, T. M. Undeland, and W. P. Robbins, Power Electronics: Converters, Applications, and Design, 3rd ed., Wiley, 2002.</p>
+            </div>
+            <div class="reference-item">
+                <p>6. Texas Instruments, "DIACs and TRIACs: Fundamentals and Applications," Application Note, 2018.</p>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Footer -->
+    <footer class="footer">
+        <p>&copy; 2024 DIAC Presentation - Group 7 (4A) - Computer Science Department</p>
+       
+    </footer>
+    
+    <script src="script.js"></script>
+
+
+</body>
+</html>
